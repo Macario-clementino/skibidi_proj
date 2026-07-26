@@ -1,0 +1,6 @@
+@EDA_Inventory_HostAddress = http://localhost:5272
+
+GET {{EDA_Inventory_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
