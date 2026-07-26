@@ -1,5 +1,7 @@
-﻿using EDA_Customer.Data;
+﻿using System.Text.Json;
+using EDA_Customer.Data;
 using EDA_Customer.Model;
+using EDA_Customer.RabbitMq;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
@@ -11,10 +13,12 @@ namespace EDA_Customer.Controllers;
 public class CustomerController : ControllerBase
 {
     private readonly CustomerDbContext _customerDbContext;
+    private readonly IRabbitMqUtil _rabbitMqUtil;
 
-    public CustomerController(CustomerDbContext customerDbContext)
+    public CustomerController(CustomerDbContext customerDbContext, IRabbitMqUtil  rabbitMqUtil)
     {
         _customerDbContext = customerDbContext;
+        _rabbitMqUtil = rabbitMqUtil;
     }
     
     [HttpGet]
@@ -36,6 +40,15 @@ public class CustomerController : ControllerBase
     {
         _customerDbContext.Add(customer);
         await _customerDbContext.SaveChangesAsync();
+
+        var product = JsonSerializer.Serialize(new
+        {
+            customer.ProductId,
+            TotalBought = customer.ItemInCart
+        });
+        
+        await _rabbitMqUtil.PublishMessageQueue("inventory.customer", product);
+
     }
     
     

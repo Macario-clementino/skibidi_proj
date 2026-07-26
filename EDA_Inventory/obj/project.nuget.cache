@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "aaUjZ2Tg8ws=",
+  "dgSpecHash": "4XFDcN6By6U=",
   "success": true,
-  "projectFilePath": "C:\\Users\\mark anthony\\RiderProjects\\skibidi_proj\\EDA_Inventory\\EDA_Inventory.csproj",
+  "projectFilePath": "C:\\skibidi_proj\\EDA_Inventory\\EDA_Inventory.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\mark anthony\\.nuget\\packages\\azure.core\\1.47.1\\azure.core.1.47.1.nupkg.sha512",
     "C:\\Users\\mark anthony\\.nuget\\packages\\azure.identity\\1.14.2\\azure.identity.1.14.2.nupkg.sha512",

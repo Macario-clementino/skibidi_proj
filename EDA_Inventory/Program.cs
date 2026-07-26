@@ -10,7 +10,9 @@ builder.Services.AddDbContext<ProductDbContext>(options =>
 });
 
 
-builder.Services.AddSingleton<IRabbitMqUtil, RabbitMqUtil>();
+builder.Services
+    .AddSingleton<IRabbitMqUtil, RabbitMqUtil>()
+    .AddHostedService<RabbitMqService>();
 
 builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();

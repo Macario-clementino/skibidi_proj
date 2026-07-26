@@ -5,8 +5,8 @@ namespace EDA_Customer.RabbitMq;
 public class RabbitMqService : BackgroundService
 {
     private readonly IRabbitMqUtil _rabbitMqUtil;
-    private IChannel _channel;
-    private IConnection _connection;
+    private IChannel? _channel;
+    private IConnection? _connection;
 
     public RabbitMqService(IRabbitMqUtil rabbitMqUtil)
     {
@@ -38,7 +38,7 @@ public class RabbitMqService : BackgroundService
     {
         if (_channel != null) await _channel.CloseAsync();
         if (_connection != null) await _connection.CloseAsync();
-        
+
         await base.StopAsync(cancellationToken);
     }
 }

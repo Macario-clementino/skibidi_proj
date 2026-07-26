@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\mark anthony\\RiderProjects\\skibidi_proj\\EDA_Customer\\EDA_Customer\\EDA_Customer.csproj": {}
+    "C:\\skibidi_proj\\EDA_Customer\\EDA_Customer\\EDA_Customer.csproj": {}
   },
   "projects": {
-    "C:\\Users\\mark anthony\\RiderProjects\\skibidi_proj\\EDA_Customer\\EDA_Customer\\EDA_Customer.csproj": {
+    "C:\\skibidi_proj\\EDA_Customer\\EDA_Customer\\EDA_Customer.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\mark anthony\\RiderProjects\\skibidi_proj\\EDA_Customer\\EDA_Customer\\EDA_Customer.csproj",
+        "projectUniqueName": "C:\\skibidi_proj\\EDA_Customer\\EDA_Customer\\EDA_Customer.csproj",
         "projectName": "EDA_Customer",
-        "projectPath": "C:\\Users\\mark anthony\\RiderProjects\\skibidi_proj\\EDA_Customer\\EDA_Customer\\EDA_Customer.csproj",
+        "projectPath": "C:\\skibidi_proj\\EDA_Customer\\EDA_Customer\\EDA_Customer.csproj",
         "packagesPath": "C:\\Users\\mark anthony\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\mark anthony\\RiderProjects\\skibidi_proj\\EDA_Customer\\EDA_Customer\\obj\\",
+        "outputPath": "C:\\skibidi_proj\\EDA_Customer\\EDA_Customer\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
