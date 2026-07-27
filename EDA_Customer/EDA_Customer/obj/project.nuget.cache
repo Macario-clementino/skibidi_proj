@@ -1,9 +1,11 @@
 {
   "version": 2,
-  "dgSpecHash": "aNiMcxdQ+Yk=",
+  "dgSpecHash": "VLeJeoNIJiI=",
   "success": true,
   "projectFilePath": "C:\\skibidi_proj\\EDA_Customer\\EDA_Customer\\EDA_Customer.csproj",
   "expectedPackageFiles": [
+    "C:\\Users\\mark anthony\\.nuget\\packages\\automapper\\12.0.1\\automapper.12.0.1.nupkg.sha512",
+    "C:\\Users\\mark anthony\\.nuget\\packages\\automapper.extensions.microsoft.dependencyinjection\\12.0.1\\automapper.extensions.microsoft.dependencyinjection.12.0.1.nupkg.sha512",
     "C:\\Users\\mark anthony\\.nuget\\packages\\azure.core\\1.47.1\\azure.core.1.47.1.nupkg.sha512",
     "C:\\Users\\mark anthony\\.nuget\\packages\\azure.identity\\1.14.2\\azure.identity.1.14.2.nupkg.sha512",
     "C:\\Users\\mark anthony\\.nuget\\packages\\humanizer.core\\2.14.1\\humanizer.core.2.14.1.nupkg.sha512",
@@ -64,5 +66,18 @@
     "C:\\Users\\mark anthony\\.nuget\\packages\\system.security.cryptography.pkcs\\9.0.4\\system.security.cryptography.pkcs.9.0.4.nupkg.sha512",
     "C:\\Users\\mark anthony\\.nuget\\packages\\system.security.cryptography.protecteddata\\9.0.4\\system.security.cryptography.protecteddata.9.0.4.nupkg.sha512"
   ],
-  "logs": []
+  "logs": [
+    {
+      "code": "NU1903",
+      "level": "Warning",
+      "message": "Package 'AutoMapper' 12.0.1 has a known high severity vulnerability, https://github.com/advisories/GHSA-rvv3-g6hj-g44x",
+      "projectPath": "C:\\skibidi_proj\\EDA_Customer\\EDA_Customer\\EDA_Customer.csproj",
+      "warningLevel": 1,
+      "filePath": "C:\\skibidi_proj\\EDA_Customer\\EDA_Customer\\EDA_Customer.csproj",
+      "libraryId": "AutoMapper",
+      "targetGraphs": [
+        "net10.0"
+      ]
+    }
+  ]
 }

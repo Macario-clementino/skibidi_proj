@@ -15,6 +15,6 @@ public class ProductDbContext : DbContext
         
     }
     
-    public DbSet<Products> Products { get; set; }
+    public DbSet<Product> Product { get; set; }
     
 }

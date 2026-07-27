@@ -1,5 +1,7 @@
 using EDA_Inventory.Data;
+using EDA_Inventory.Interface;
 using EDA_Inventory.RabbitMq;
+using EDA_Inventory.Repository;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -14,6 +16,8 @@ builder.Services
     .AddSingleton<IRabbitMqUtil, RabbitMqUtil>()
     .AddHostedService<RabbitMqService>();
 
+builder.Services.AddScoped<IProductRepository, ProductRepository>();
+builder.Services.AddAutoMapper(AppDomain.CurrentDomain.GetAssemblies());
 builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();

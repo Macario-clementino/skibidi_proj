@@ -344,6 +344,8 @@ C:\skibidi_proj\EDA_Inventory\bin\Debug\net10.0\EDA_Inventory.deps.json
 C:\skibidi_proj\EDA_Inventory\bin\Debug\net10.0\EDA_Inventory.runtimeconfig.json
 C:\skibidi_proj\EDA_Inventory\bin\Debug\net10.0\EDA_Inventory.dll
 C:\skibidi_proj\EDA_Inventory\bin\Debug\net10.0\EDA_Inventory.pdb
+C:\skibidi_proj\EDA_Inventory\bin\Debug\net10.0\AutoMapper.dll
+C:\skibidi_proj\EDA_Inventory\bin\Debug\net10.0\AutoMapper.Extensions.Microsoft.DependencyInjection.dll
 C:\skibidi_proj\EDA_Inventory\bin\Debug\net10.0\Azure.Core.dll
 C:\skibidi_proj\EDA_Inventory\bin\Debug\net10.0\Azure.Identity.dll
 C:\skibidi_proj\EDA_Inventory\bin\Debug\net10.0\Humanizer.dll

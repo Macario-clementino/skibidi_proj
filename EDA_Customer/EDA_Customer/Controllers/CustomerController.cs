@@ -32,7 +32,7 @@ public class CustomerController : ControllerBase
     [Route("/products")]
     public async Task<ActionResult<IEnumerable<Product>>> GetProducts()
     {
-        return await _customerDbContext.Products.ToListAsync();
+        return await _customerDbContext.Product.ToListAsync();
     }
 
     [HttpPost]
@@ -50,6 +50,7 @@ public class CustomerController : ControllerBase
         await _rabbitMqUtil.PublishMessageQueue("inventory.customer", product);
 
     }
+    
     
     
 }

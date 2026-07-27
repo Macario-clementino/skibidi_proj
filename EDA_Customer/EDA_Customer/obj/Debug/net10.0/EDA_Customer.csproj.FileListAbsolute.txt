@@ -674,6 +674,8 @@ C:\skibidi_proj\EDA_Customer\EDA_Customer\bin\Debug\net10.0\EDA_Customer.deps.js
 C:\skibidi_proj\EDA_Customer\EDA_Customer\bin\Debug\net10.0\EDA_Customer.runtimeconfig.json
 C:\skibidi_proj\EDA_Customer\EDA_Customer\bin\Debug\net10.0\EDA_Customer.dll
 C:\skibidi_proj\EDA_Customer\EDA_Customer\bin\Debug\net10.0\EDA_Customer.pdb
+C:\skibidi_proj\EDA_Customer\EDA_Customer\bin\Debug\net10.0\AutoMapper.dll
+C:\skibidi_proj\EDA_Customer\EDA_Customer\bin\Debug\net10.0\AutoMapper.Extensions.Microsoft.DependencyInjection.dll
 C:\skibidi_proj\EDA_Customer\EDA_Customer\bin\Debug\net10.0\Azure.Core.dll
 C:\skibidi_proj\EDA_Customer\EDA_Customer\bin\Debug\net10.0\Azure.Identity.dll
 C:\skibidi_proj\EDA_Customer\EDA_Customer\bin\Debug\net10.0\Humanizer.dll
