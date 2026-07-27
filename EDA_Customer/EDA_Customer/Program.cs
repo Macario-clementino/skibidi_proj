@@ -1,5 +1,7 @@
 using EDA_Customer.Data;
+using EDA_Customer.Interface;
 using EDA_Customer.RabbitMq;
+using EDA_Customer.Repository;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -15,6 +17,10 @@ builder.Services.AddDbContext<CustomerDbContext>(options =>
 builder.Services
     .AddSingleton<IRabbitMqUtil, RabbitMqUtil>()
     .AddHostedService<RabbitMqService>();
+
+builder.Services.AddScoped<ICustomerRepository, CustomerRepository>();
+builder.Services.AddScoped<IProductRepository, ProductRepository>();
+builder.Services.AddAutoMapper(AppDomain.CurrentDomain.GetAssemblies());
 
 builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
