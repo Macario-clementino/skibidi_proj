@@ -3,6 +3,7 @@ using System.Text;
 using System.Text.Json;
 using System.Text.Json.Nodes;
 using EDA_Inventory.Data;
+using EDA_Inventory.Interface;
 using Microsoft.EntityFrameworkCore;
 using RabbitMQ.Client;
 using RabbitMQ.Client.Events;
@@ -84,7 +85,7 @@ public class RabbitMqUtil : IRabbitMqUtil
         }
         
         using var scope = _serviceScopeFactory.CreateScope();
-        var productDbContext = scope.ServiceProvider.GetRequiredService<ProductDbContext>();
+        var productRepository = scope.ServiceProvider.GetRequiredService<IProductRepository>();
 
         JsonNode? data;
         try
@@ -104,7 +105,7 @@ public class RabbitMqUtil : IRabbitMqUtil
             return;
         }
         
-        var product = await productDbContext.Product.FirstOrDefaultAsync(a => a.ProductId == productGuid, cancellationToken);
+        var product = await productRepository.GetProductByProductIdAsync(productGuid, cancellationToken);
         
         if (product == null)
         {
@@ -124,7 +125,7 @@ public class RabbitMqUtil : IRabbitMqUtil
         if (itemsBought <= currInHand)
         {
             product.Quantity = currInHand - itemsBought;
-            await productDbContext.SaveChangesAsync(cancellationToken);
+            await productRepository.SaveChangesAsync(cancellationToken);
 
             var updateProduct = JsonSerializer.Serialize(new
             {
@@ -141,32 +142,6 @@ public class RabbitMqUtil : IRabbitMqUtil
                 "Purchase of {ItemsBought} for ProductId {ProductId} exceeds available stock {CurrInHand}. Rejected.",
                 itemsBought, productGuid, currInHand);
         }
-        
-        
-        // if (type == "inventory.customer")
-        // {
-        //     var guideValue = Guid.Parse(data["ProductId"]?.GetValue<string>());
-        //     
-        //     var product = await productDbCOntext.Products.FirstAsync(a => a.ProductId == guideValue, cancellationToken);
-        //
-        //     var itemsBought = data["TotalBought"]?.GetValue<int>() ?? 0;
-        //     var currInHand = product.Quantity;
-        //     
-        //     if (itemsBought <= currInHand)
-        //     {
-        //         var grandTotal = currInHand - itemsBought;
-        //         product.Quantity = (int)grandTotal;
-        //         await productDbCOntext.SaveChangesAsync(cancellationToken);
-        //
-        //         var updateProduct = JsonSerializer.Serialize(new
-        //         {
-        //             product.Id,
-        //             product.Name,
-        //             product.ProductId,
-        //             product.Quantity
-        //         });
-        //         await PublishMessageQueue("inventory.product", updateProduct);
-        //     }
-        // }
+
     }
 }

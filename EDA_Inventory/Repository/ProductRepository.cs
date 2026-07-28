@@ -1,6 +1,7 @@
 ﻿using EDA_Inventory.Data;
 using EDA_Inventory.Interface;
 using EDA_Inventory.Model;
+using Microsoft.EntityFrameworkCore;
 
 namespace EDA_Inventory.Repository;
 
@@ -28,6 +29,11 @@ public class ProductRepository : IProductRepository
         return _prodDbContext.Product.FirstOrDefault(a => a.ProductId == id);
     }
 
+    public async Task<Product?> GetProductByProductIdAsync(Guid id, CancellationToken cancellationToken)
+    {
+        return await _prodDbContext.Product.FirstOrDefaultAsync(a => a.ProductId == id, cancellationToken);
+    }
+
     public bool ProduceExists(string name)
     {
         return _prodDbContext.Product.Any(a => a.Name == name);
@@ -49,5 +55,10 @@ public class ProductRepository : IProductRepository
     {
         var saved = _prodDbContext.SaveChanges();
         return saved > 0 ? true : false;
+    }
+
+    public async Task<bool> SaveChangesAsync(CancellationToken cancellationToken)
+    {
+        return await _prodDbContext.SaveChangesAsync(cancellationToken) > 0;
     }
 }

@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("EDA_Customer")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+31b5b745894d57be83ccf804a7a636d6c66a1178")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+3dffa68e9328cf0b56e33917536cf17a2c33a354")]
 [assembly: System.Reflection.AssemblyProductAttribute("EDA_Customer")]
 [assembly: System.Reflection.AssemblyTitleAttribute("EDA_Customer")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

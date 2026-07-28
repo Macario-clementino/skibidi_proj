@@ -3,6 +3,7 @@ using System.Text;
 using System.Text.Json;
 using System.Text.Json.Nodes;
 using EDA_Customer.Data;
+using EDA_Customer.Interface;
 using EDA_Customer.Model;
 using Microsoft.EntityFrameworkCore;
 using RabbitMQ.Client;
@@ -79,7 +80,7 @@ public class RabbitMqUtil : IRabbitMqUtil
         }
 
         using var scope = _serviceScopeFactory.CreateScope();
-        var customerDbContext = scope.ServiceProvider.GetRequiredService<CustomerDbContext>();
+        var productRepository = scope.ServiceProvider.GetRequiredService<IProductRepository>();
 
         JsonNode? data;
         try
@@ -102,56 +103,11 @@ public class RabbitMqUtil : IRabbitMqUtil
         var name = data?["Name"]?.GetValue<string>() ?? string.Empty;
         var quantity = data?["Quantity"]?.GetValue<int>() ?? 0;
 
-        var existingProduct = await customerDbContext.Product
-            .FirstOrDefaultAsync(a => a.ProductId == productGuid, cancellationToken);
-
-        if (existingProduct != null)
+        var success = await productRepository.UpsertProductAsync(productGuid, name, quantity, cancellationToken);
+        
+        if (!success)
         {
-            existingProduct.Name = name;
-            existingProduct.Quantity = quantity;
-            await customerDbContext.SaveChangesAsync(cancellationToken);
-            return;
-        }
-
-                        // FIX (Bug 2): previously this branch always inserted a new row with no protection
-                        // against a concurrently-processed message for the same ProductId (e.g. the "created"
-                        // event and a near-simultaneous "quantity updated" event, each handled in its own
-                        // DbContext instance). Both could see "not found" before either committed, producing
-                        // two rows for the same product. The unique index added on Product.ProductId in
-                        // CustomerDbContext now makes the database reject the losing insert, and we catch that
-                        // here and fall back to an update instead of letting the exception propagate.
-        var newProduct = new Product
-        {
-            ProductId = productGuid,
-            Name = name,
-            Quantity = quantity,
-        };
-
-        customerDbContext.Product.Add(newProduct);
-
-        try
-        {
-            await customerDbContext.SaveChangesAsync(cancellationToken);
-        }
-        catch (DbUpdateException ex)
-        {
-            _logger.LogWarning(ex, "Concurrent insert detected for ProductId {ProductId}. Falling back to update.", productGuid);
-
-            customerDbContext.Entry(newProduct).State = EntityState.Detached;
-
-            var winningProduct = await customerDbContext.Product
-                .FirstOrDefaultAsync(a => a.ProductId == productGuid, cancellationToken);
-
-            if (winningProduct != null)
-            {
-                winningProduct.Name = name;
-                winningProduct.Quantity = quantity;
-                await customerDbContext.SaveChangesAsync(cancellationToken);
-            }
-            else
-            {
-                _logger.LogError(ex, "Unique constraint conflict for ProductId {ProductId} but no row found on retry.", productGuid);
-            }
+            _logger.LogError("Failed to upsert product {ProductId} from inventory.product message.", productGuid);
         }
     }
 
