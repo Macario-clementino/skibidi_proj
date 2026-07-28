@@ -12,21 +12,11 @@ A small event-driven microservices system built with ASP.NET Core Web API, Entit
 Each service is a standalone ASP.NET Core Web API with its own database, repositories, DTOs, and AutoMapper profiles — there is no shared database or synchronous service-to-service HTTP calls. Cross-service consistency is handled entirely through RabbitMQ events.
 
 ## Architecture
+<p align="center">
+  <img width="1073" height="690" alt="Blank diagram - Page 2" src="https://github.com/user-attachments/assets/0534af2e-702d-42f1-8d1d-05e8dfa2bf50" />
+</p>
 
-```
-┌────────────────────┐        topic.exchange        ┌─────────────────────┐
-│                    │   routing key: inventory.*   │                     │
-│    EDA_Customer     │ ───────────────────────────▶ │    EDA_Inventory     │
-│  (Customers, local  │   "inventory.customer"       │  (Product catalog,  │
-│   product cache)    │ ◀─────────────────────────── │   stock levels)     │
-│                    │   routing key: "inventory.   │                     │
-│                    │        product"              │                     │
-└────────┬───────────┘                               └──────────┬──────────┘
-         │                                                       │
-         ▼                                                       ▼
-   CustomerDbContext                                       ProductDbContext
-     (SQL Server)                                            (SQL Server)
-```
+
 
 **Event flow:**
 - When `EDA_Customer` records a new customer order (`POST /Customer`), it publishes an `inventory.customer` event containing the product ID and quantity purchased, so `EDA_Inventory` can react to demand.
